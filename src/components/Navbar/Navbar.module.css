@@ -1,0 +1,164 @@
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 500;
+  padding: 24px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: padding 0.4s var(--ease-out), background 0.4s, border-color 0.4s;
+  border-bottom: 1px solid transparent;
+}
+.nav.scrolled {
+  padding: 16px 48px;
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(20px);
+  border-color: var(--border);
+}
+
+/* LOGO */
+.logo {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.12em;
+  color: var(--white);
+  transition: color 0.2s;
+}
+.logo:hover { color: var(--orange); }
+.logoDot {
+  width: 7px; height: 7px;
+  background: var(--orange);
+  border-radius: 50%;
+  animation: blink 2s infinite;
+}
+
+/* CENTER LINKS */
+.center {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+.navLink {
+  font-family: var(--font-condensed);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245,245,240,0.5);
+  transition: color 0.2s;
+  position: relative;
+}
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0; right: 0;
+  height: 1px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-out);
+}
+.navLink:hover { color: var(--white); }
+.navLink:hover::after { transform: scaleX(1); }
+
+/* RIGHT */
+.right { display: flex; align-items: center; gap: 20px; }
+.time {
+  font-family: var(--font-condensed);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(245,245,240,0.3);
+}
+.cta {
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--orange);
+  padding: 10px 22px;
+  border-radius: 2px;
+  transition: background 0.2s, transform 0.2s;
+}
+.cta:hover { background: var(--orange2); transform: translateY(-1px); }
+
+/* BURGER */
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+.burger span {
+  display: block;
+  width: 24px; height: 1.5px;
+  background: var(--white);
+  transition: transform 0.3s, opacity 0.3s;
+  transform-origin: center;
+}
+.burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; }
+.burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* MOBILE MENU */
+.mobileMenu {
+  position: fixed;
+  inset: 0;
+  background: var(--black);
+  z-index: 490;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 100px 48px 60px;
+  transform: translateY(-100%);
+  transition: transform 0.6s var(--ease-out);
+}
+.mobileMenu.menuOpen { transform: translateY(0); }
+
+.mobileLinks { display: flex; flex-direction: column; gap: 8px; }
+.mobileLink {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 10vw, 5rem);
+  letter-spacing: 0.06em;
+  color: var(--white);
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out), color 0.2s;
+  text-align: left;
+}
+.mobileMenu.menuOpen .mobileLink { opacity: 1; transform: translateX(0); }
+.mobileLink:hover { color: var(--orange); }
+.mobileLinkNum {
+  font-family: var(--font-condensed);
+  font-size: 0.72rem;
+  color: var(--orange);
+  letter-spacing: 0.1em;
+}
+
+.mobileFooter {
+  position: absolute;
+  bottom: 48px; left: 48px; right: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+.mobileTag { font-family: var(--font-condensed); font-size: 0.72rem; color: var(--gray); letter-spacing: 0.1em; }
+.mobileCta { font-family: var(--font-condensed); font-size: 0.8rem; color: var(--orange); letter-spacing: 0.08em; }
+
+@media (max-width: 900px) {
+  .nav { padding: 20px 24px; }
+  .nav.scrolled { padding: 14px 24px; }
+  .center { display: none; }
+  .time { display: none; }
+  .cta { display: none; }
+  .burger { display: flex; }
+  .mobileMenu { padding: 100px 24px 60px; }
+  .mobileFooter { left: 24px; right: 24px; }
+}

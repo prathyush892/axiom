@@ -1,0 +1,93 @@
+.footer {
+  background: var(--gray-dk);
+  border-top: 1px solid var(--border);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 48px 48px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.1em;
+  color: var(--white);
+}
+.logo span { color: var(--orange); }
+.tagline {
+  font-family: var(--font-condensed);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--gray);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.links { display: flex; gap: 32px; }
+.link {
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(245,245,240,0.4);
+  transition: color 0.2s;
+}
+.link:hover { color: var(--orange); }
+
+/* MARQUEE STRIP */
+.marqueeStrip {
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+}
+.marqueeLine {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: rgba(245,245,240,0.08);
+  white-space: nowrap;
+  animation: marqueeScroll 20s linear infinite;
+  width: max-content;
+}
+
+/* BOTTOM */
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 48px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.copy {
+  font-family: var(--font-condensed);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: rgba(245,245,240,0.25);
+}
+.built {
+  font-family: var(--font-condensed);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: rgba(245,245,240,0.25);
+}
+.built span { color: var(--orange); }
+.toTop {
+  font-family: var(--font-condensed);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245,245,240,0.3);
+  transition: color 0.2s;
+}
+.toTop:hover { color: var(--orange); }
+
+@media (max-width: 768px) {
+  .top { padding: 32px 24px; }
+  .bottom { padding: 16px 24px; }
+  .links { gap: 20px; }
+}
